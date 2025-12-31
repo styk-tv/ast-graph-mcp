@@ -1,0 +1,97 @@
+{
+  "name": "ast-graph-mcp",
+  "version": "0.1.0",
+  "description": "Intelligent code context management through symbolic dependency slicing for AI coding agents. Provides 98% precision context retrieval vs 42% for traditional RAG systems.",
+  "main": "index.js",
+  "type": "module",
+  "bin": {
+    "ast-graph-mcp": "./bin/ast-graph-mcp.js"
+  },
+  "scripts": {
+    "postinstall": "node scripts/install-binary.js",
+    "start": "node bin/ast-graph-mcp.js",
+    "dev": "bash scripts/dev-server.sh",
+    "benchmark": "bash scripts/benchmark.sh",
+    "test": "cargo test",
+    "build": "cargo build --release",
+    "build:docker": "docker build -t ast-graph-mcp .",
+    "lint": "cargo clippy -- -D warnings",
+    "format": "cargo fmt --all -- --check",
+    "audit": "cargo audit",
+    "prepare": "bash scripts/install.sh"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "ast",
+    "abstract-syntax-tree",
+    "code-analysis",
+    "dependency-graph",
+    "rust",
+    "ai-coding",
+    "ai-assistant",
+    "context-management",
+    "symbolic-analysis",
+    "blast-radius",
+    "code-intelligence",
+    "static-analysis",
+    "llm-tools",
+    "developer-tools",
+    "code-navigation",
+    "dependency-slicing",
+    "semantic-search",
+    "kv-cache"
+  ],
+  "author": {
+    "name": "AST-Tensor Team",
+    "email": "team@ast-tensor.dev",
+    "url": "https://github.com/yourusername/ast-graph-mcp"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yourusername/ast-graph-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/ast-graph-mcp/issues",
+    "email": "bugs@ast-tensor.dev"
+  },
+  "homepage": "https://github.com/yourusername/ast-graph-mcp#readme",
+  "engines": {
+    "node": ">=18.0.0",
+    "rust": ">=1.70.0"
+  },
+  "os": [
+    "darwin",
+    "linux",
+    "win32"
+  ],
+  "cpu": [
+    "x64",
+    "arm64"
+  ],
+  "files": [
+    "bin/",
+    "scripts/install-binary.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "devDependencies": {
+    "@types/node": "^20.10.0"
+  },
+  "mcp": {
+    "server": {
+      "name": "ast-tensor",
+      "version": "1.0.3",
+      "description": "AST-based code context and dependency analysis",
+      "transport": {
+        "type": "stdio"
+      },
+      "capabilities": {
+        "resources": true,
+        "tools": true,
+        "prompts": true
+      }
+    }
+  }
+}

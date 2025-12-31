@@ -1,0 +1,19 @@
+[server]
+host = "127.0.0.1"
+port = 3000
+
+[database]
+path = "./data/ast-graph.db"
+
+[logging]
+level = "info"
+format = "json"
+
+[mcp]
+protocol_version = "1.0.0"
+
+[features]
+ast_parsing = true
+symbol_graph = true
+diff_analysis = true
+persistent_storage = true

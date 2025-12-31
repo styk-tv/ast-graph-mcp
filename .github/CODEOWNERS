@@ -1,0 +1,22 @@
+# Code Owners for AST-Graph-MCP
+# Review requirements for workflow changes
+
+# GitHub Actions workflows require review from DevOps team
+/.github/workflows/ @devops-team @security-team
+
+# Docker configuration requires security review
+/Dockerfile @security-team @devops-team
+/docker-compose.yml @devops-team
+
+# Release configuration requires approval
+/.github/workflows/release.yml @release-managers
+
+# Scripts require review
+/scripts/ @devops-team
+
+# Package configuration
+/package.json @maintainers
+/Cargo.toml @maintainers
+
+# Default owners for everything else
+* @maintainers

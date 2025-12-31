@@ -1,0 +1,101 @@
+# Benchmark Configuration
+# Settings for AST-Graph-MCP performance benchmarks
+
+[general]
+# Results output directory
+results_dir = "benchmarks/reports"
+
+# Test datasets directory
+datasets_dir = "benchmarks/datasets"
+
+# Number of iterations for statistical significance
+iterations = 100
+
+# Random seed for reproducibility
+random_seed = 42
+
+[baselines]
+# RAG baseline configuration
+[baselines.rag]
+enabled = true
+chunk_size = 50  # lines per chunk
+embedding_dim = 384
+top_k = 5  # top K chunks to retrieve
+
+# Grep baseline configuration
+[baselines.grep]
+enabled = true
+regex_patterns = [
+    "function.*add",
+    "class.*Manager",
+    "import.*react",
+    "struct.*Node",
+]
+
+# CTags baseline configuration
+[baselines.ctags]
+enabled = true
+languages = ["Rust", "JavaScript", "Python", "TypeScript"]
+
+[ast_graph]
+# Layer 1: Symbol Graph
+[ast_graph.layer1]
+enabled = true
+cross_file_refs = true
+import_tracking = true
+
+# Layer 2: AST Comparison
+[ast_graph.layer2]
+enabled = true
+similarity_threshold = 0.75
+pattern_matching = true
+
+# Layer 3: KV Cache
+[ast_graph.layer3]
+enabled = true
+max_cache_size_mb = 100
+cache_ttl_seconds = 3600
+
+[comparative]
+# Precision/Recall thresholds
+precision_threshold = 0.90
+recall_threshold = 0.85
+f1_threshold = 0.87
+
+# Latency targets (milliseconds)
+p50_target_ms = 10
+p95_target_ms = 50
+p99_target_ms = 100
+
+# Memory limits
+max_memory_mb = 500
+
+# Token efficiency targets
+max_tokens_per_query = 2000
+min_cache_hit_rate = 0.80
+
+[datasets]
+# Sample datasets for benchmarking
+[[datasets.repos]]
+name = "sample-rust"
+path = "datasets/sample-repo"
+language = "rust"
+size_mb = 1.0
+
+[[datasets.repos]]
+name = "sample-javascript"
+path = "datasets/js-repo"
+language = "javascript"
+size_mb = 2.0
+
+[swe_bench]
+# SWE-bench integration
+enabled = false  # Enable when SWE-bench is available
+test_set = "lite"  # or "full"
+timeout_seconds = 300
+
+[output]
+# Output format preferences
+formats = ["json", "markdown", "html"]
+generate_charts = true
+verbose = true

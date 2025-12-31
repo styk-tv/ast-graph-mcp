@@ -1,0 +1,99 @@
+version: '3.8'
+
+services:
+  ast-graph-mcp:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: ast-graph-mcp:latest
+    container_name: ast-graph-mcp
+    restart: unless-stopped
+
+    # Environment variables
+    environment:
+      - GRAPH_DB_PATH=/data/.ast-graph/db
+      - RUST_LOG=${RUST_LOG:-info}
+      - MCP_PORT=${MCP_PORT:-3000}
+
+    # Volume mounts
+    volumes:
+      # Persistent database storage
+      - ast-graph-data:/data/.ast-graph
+      # Mount your workspace (change this to your project path)
+      - ${WORKSPACE_PATH:-./workspace}:/workspace:ro
+
+    # Network
+    ports:
+      - "${MCP_PORT:-3000}:3000"
+
+    # Resource limits
+    deploy:
+      resources:
+        limits:
+          cpus: '2'
+          memory: 2G
+        reservations:
+          cpus: '0.5'
+          memory: 512M
+
+    # Health check
+    healthcheck:
+      test: ["CMD", "ast-graph-mcp", "--version"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+    # Logging
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  # Development hot-reload service
+  ast-graph-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+      target: dev
+    image: ast-graph-mcp:dev
+    container_name: ast-graph-mcp-dev
+    profiles:
+      - dev
+
+    environment:
+      - GRAPH_DB_PATH=/data/.ast-graph/db
+      - RUST_LOG=debug
+      - CARGO_INCREMENTAL=1
+
+    volumes:
+      - .:/usr/src/app
+      - cargo-cache:/usr/local/cargo/registry
+      - target-cache:/usr/src/app/target
+      - ${WORKSPACE_PATH:-./workspace}:/workspace:ro
+
+    ports:
+      - "3001:3000"
+      - "9229:9229"  # Debug port
+
+    command: cargo watch -x 'run --bin ast-graph-mcp'
+
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  ast-graph-data:
+    driver: local
+  cargo-cache:
+    driver: local
+  target-cache:
+    driver: local
+
+networks:
+  default:
+    name: ast-graph-network
+    driver: bridge

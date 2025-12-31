@@ -1,0 +1,62 @@
+{
+  "server": {
+    "name": "ast-tensor",
+    "version": "1.0.3",
+    "description": "AST-Tensor Context Engine - MCP Server for intelligent code context management",
+    "transport": {
+      "type": "stdio",
+      "options": {
+        "bufferSize": 65536
+      }
+    },
+    "capabilities": {
+      "resources": {
+        "enabled": true,
+        "schemes": ["code", "graph"]
+      },
+      "tools": {
+        "enabled": true,
+        "tools": [
+          "analyze_blast_radius",
+          "find_symbol",
+          "check_syntax",
+          "get_callers",
+          "verify_impact"
+        ]
+      },
+      "prompts": {
+        "enabled": true,
+        "templates": [
+          "debug_symbol",
+          "refactor_plan"
+        ]
+      }
+    }
+  },
+  "database": {
+    "type": "sled",
+    "path": "./.ast-graph/db",
+    "options": {
+      "cache_capacity": 1073741824,
+      "mode": "high_throughput"
+    }
+  },
+  "logging": {
+    "level": "info",
+    "format": "json",
+    "output": "stdout"
+  },
+  "performance": {
+    "maxConcurrentRequests": 100,
+    "requestTimeout": 30000,
+    "cacheSize": 536870912
+  },
+  "security": {
+    "allowedOrigins": ["*"],
+    "maxRequestSize": 10485760,
+    "rateLimiting": {
+      "enabled": true,
+      "maxRequestsPerMinute": 1000
+    }
+  }
+}

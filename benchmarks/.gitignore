@@ -1,0 +1,26 @@
+# Benchmark results (can be large, regenerated)
+reports/*.json
+reports/*.md
+reports/*.png
+reports/*.html
+
+# Test datasets (downloaded separately)
+datasets/*
+!datasets/.gitkeep
+
+# Temporary files
+*.tmp
+*.cache
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Build artifacts
+target/
+*.o
+*.so
+
+# OS files
+.DS_Store
+Thumbs.db
